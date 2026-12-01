@@ -20,11 +20,11 @@
     "app:icons": "tauri icon assets/app-icon.png"
   },
   "devDependencies": {
-    "@tauri-apps/cli": "2.11.4",
-    "vite": "8.2.2",
+    "@tauri-apps/cli": "2.13.0",
+    "vite": "8.2.4",
     "vite-plugin-singlefile": "2.3.3"
   },
   "dependencies": {
-    "@tauri-apps/plugin-updater": "2.11.0"
+    "@tauri-apps/plugin-updater": "2.14.1"
   }
 }
