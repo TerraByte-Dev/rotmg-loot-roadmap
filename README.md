@@ -73,10 +73,15 @@ manually and hidden by default. There is a toggle to show them.
 ## Building it yourself
 
 You need the extracted client assets — 246 XML files, the sprite atlases and `spritesheetf` —
-plus a JDK, Python 3 with Pillow, and Node 22+.
+plus a JDK, Python 3 with Pillow, and Node 20.19+ or 22.12+ (what Vite 8 accepts). The installer
+step also needs a Rust toolchain, because the desktop app is Tauri 2.
+
+`build.ps1` decodes the sprite sheet with the **Tomato** asset extractor: it looks for a
+`Tomato-*.jar` and `assets\flatbuffer\spritesheetf` in `ROTMG_TOOLS` (default: a sibling
+`..\rotmg-assets` folder), and stops with a clear error if either is missing.
 
 ```powershell
-# point the build at your extracted assets (or set ROTMG_ASSETS)
+# point the data build at your extracted assets (or set ROTMG_ASSETS)
 "D:\path\to\assets" | Set-Content assets-path.txt
 
 .\build.ps1        # sprite index -> atlas -> rotmg-data.json -> roadmap.html
@@ -99,4 +104,6 @@ table size.
 
 The bestiary infographic is community work by **GHZD** and is included with credit; it is not
 game data and is not cross-checked against the client. Realm of the Mad God is Deca Games'.
-This project reads files the game already put on your disk and talks to nothing.
+This project reads files the game already put on your disk. `roadmap.html` talks to nothing;
+the installed app makes one request at launch, to this repo's GitHub releases, to see whether
+there is a newer version, and installs nothing until you click.
